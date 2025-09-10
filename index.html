@@ -1,203 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Fitness Tracker Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7f9;
+    * {
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
     }
-    header {
-      background: #2e7d32;
-      color: white;
-      padding: 20px;
+    body {
+      display: flex;
+      height: 100vh;
+      background: #111;
+      color: #fff;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #1a1a1a;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sidebar h2 {
+      margin-bottom: 30px;
       text-align: center;
-      font-size: 1.8rem;
+      color: #fff;
     }
-    main {
-      max-width: 1000px;
-      margin: auto;
-      padding: 20px;
+    .sidebar ul {
+      list-style: none;
     }
-    .profile {
+    .sidebar ul li {
+      margin: 20px 0;
+    }
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #ddd;
       display: flex;
       align-items: center;
-      background: white;
-      padding: 15px;
-      border-radius: 10px;
-      margin-bottom: 20px;
+      gap: 10px;
+      transition: 0.3s;
     }
-    .profile img {
-      width: 80px;
-      height: 80px;
+    .sidebar ul li a:hover {
+      color: #00c2ff;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header .welcome h3 {
+      font-size: 20px;
+    }
+    .header .time {
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    /* Members */
+    .members {
+      margin: 20px 0;
+      display: flex;
+      gap: 15px;
+    }
+    .members img {
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      margin-right: 15px;
+      border: 2px solid #00c2ff;
     }
-    .card {
-      background: white;
+
+    /* Live Camera */
+    .live {
+      background: #1a1a1a;
+      border-radius: 12px;
       padding: 15px;
-      border-radius: 10px;
-      margin-bottom: 20px;
+      margin: 20px 0;
     }
-    .card h3 {
-      margin-top: 0;
-    }
-    .progress-bar {
-      background: #ccc;
-      border-radius: 10px;
-      overflow: hidden;
-      height: 20px;
-      margin-top: 5px;
-    }
-    .progress {
-      height: 100%;
-      background: #66bb6a;
-      width: 0;
-      transition: width 0.3s;
-    }
-    form input, form select {
-      width: 100%;
-      padding: 8px;
-      margin-top: 6px;
+    .live h4 {
       margin-bottom: 10px;
     }
-    button {
-      padding: 10px 20px;
-      background: #2e7d32;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
+    .live img {
+      width: 100%;
+      border-radius: 10px;
     }
-    @media (max-width: 600px) {
-      .profile {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+
+    /* Chart Section */
+    .stats {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .rooms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .rooms button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      background: #333;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .rooms button:hover {
+      background: #00c2ff;
     }
   </style>
 </head>
 <body>
-
-<header>🏋️‍♂️ Fitness Tracker Dashboard</header>
-
-<main>
-  <!-- User Profile -->
-  <div class="profile">
-    <img src="https://i.pravatar.cc/100" alt="Avatar" />
+  <!-- Sidebar -->
+  <div class="sidebar">
     <div>
-      <h2>John Doe</h2>
-      <p>Fitness Level: Intermediate</p>
+      <h2>Template</h2>
+      <ul>
+        <li><a href="#">🏠 Home</a></li>
+        <li><a href="#">🛏 Rooms</a></li>
+        <li><a href="#">🔒 Security</a></li>
+        <li><a href="#">📹 CCTV</a></li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><a href="#">⚙ Settings</a></li>
+        <li><a href="#">❓ Help</a></li>
+      </ul>
     </div>
   </div>
 
-  <!-- Goals Section -->
-  <div class="card">
-    <h3>🎯 Daily Goals</h3>
-    <p>Steps: <span id="stepCount">5000</span>/10000</p>
-    <div class="progress-bar"><div class="progress" id="stepBar"></div></div>
+  <!-- Main -->
+  <div class="main">
+    <div class="header">
+      <div class="welcome">
+        <h3>Hi, Jane!</h3>
+        <p>Welcome home! Great weather today - sun shining and a refreshing breeze.</p>
+      </div>
+      <div class="time">
+        <p id="datetime"></p>
+      </div>
+    </div>
 
-    <p>Calories Burned: <span id="caloriesBurned">300</span>/500</p>
-    <div class="progress-bar"><div class="progress" id="calorieBar"></div></div>
+    <!-- Members -->
+    <div class="members">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mark">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jessica">
+      <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="John">
+      <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sandra">
+      <img src="https://randomuser.me/api/portraits/men/74.jpg" alt="Jack">
+    </div>
+
+    <!-- Live Camera -->
+    <div class="live">
+      <h4>Live Room</h4>
+      <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg" alt="Living Room">
+    </div>
+
+    <!-- Chart Section -->
+    <div class="stats">
+      <h4>Total Energy Usage</h4>
+      <canvas id="energyChart" width="200" height="200"></canvas>
+      <div class="rooms">
+        <button>Living room</button>
+        <button>Bedroom</button>
+        <button>Kids room</button>
+        <button>Kitchen</button>
+        <button>Office</button>
+        <button>Guest room</button>
+        <button>Pool</button>
+        <button>Garage</button>
+      </div>
+    </div>
   </div>
 
-  <!-- Workout Logger -->
-  <div class="card">
-    <h3>💪 Log Workout</h3>
-    <form id="workoutForm">
-      <label>Workout Type:</label>
-      <select id="type">
-        <option value="Running">Running</option>
-        <option value="Cycling">Cycling</option>
-        <option value="Yoga">Yoga</option>
-        <option value="Gym">Gym</option>
-      </select>
-      <label>Duration (minutes):</label>
-      <input type="number" id="duration" required>
-      <button type="submit">Add Workout</button>
-    </form>
-    <ul id="workoutList"></ul>
-  </div>
+  <script>
+    // Date & Time
+    function updateTime() {
+      const now = new Date();
+      document.getElementById("datetime").innerText =
+        now.toLocaleTimeString() + " | " + now.toDateString();
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
 
-  <!-- Diet Tracking -->
-  <div class="card">
-    <h3>🥗 Diet Tracking</h3>
-    <form id="dietForm">
-      <label>Calories Consumed:</label>
-      <input type="number" id="caloriesIn" required>
-      <button type="submit">Add</button>
-    </form>
-    <p>Total Consumed Today: <span id="totalCaloriesIn">0</span> kcal</p>
-  </div>
-
-  <!-- Workout Recommendations -->
-  <div class="card">
-    <h3>🔥 Personalized Workouts</h3>
-    <ul>
-      <li>30 min HIIT session</li>
-      <li>15 min core & abs</li>
-      <li>Light stretching for recovery</li>
-    </ul>
-  </div>
-</main>
-
-<script>
-  // Update Progress Bars
-  function updateProgress() {
-    const steps = parseInt(localStorage.getItem("steps") || "5000");
-    const calories = parseInt(localStorage.getItem("calories") || "300");
-
-    document.getElementById("stepCount").innerText = steps;
-    document.getElementById("caloriesBurned").innerText = calories;
-
-    document.getElementById("stepBar").style.width = Math.min(100, steps / 10000 * 100) + "%";
-    document.getElementById("calorieBar").style.width = Math.min(100, calories / 500 * 100) + "%";
-  }
-
-  // Workout Logger
-  const workoutForm = document.getElementById("workoutForm");
-  const workoutList = document.getElementById("workoutList");
-
-  workoutForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const type = document.getElementById("type").value;
-    const duration = document.getElementById("duration").value;
-    const li = document.createElement("li");
-    li.textContent = `${type} - ${duration} mins`;
-    workoutList.appendChild(li);
-
-    // Simulate calorie update
-    let calories = parseInt(localStorage.getItem("calories") || "300");
-    calories += Math.floor(duration * 5); // simple calc
-    localStorage.setItem("calories", calories);
-    updateProgress();
-
-    workoutForm.reset();
-  });
-
-  // Diet Tracking
-  const dietForm = document.getElementById("dietForm");
-  const totalCaloriesEl = document.getElementById("totalCaloriesIn");
-  let totalCalories = parseInt(localStorage.getItem("caloriesIn") || "0");
-
-  totalCaloriesEl.innerText = totalCalories;
-
-  dietForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const cals = parseInt(document.getElementById("caloriesIn").value);
-    totalCalories += cals;
-    localStorage.setItem("caloriesIn", totalCalories);
-    totalCaloriesEl.innerText = totalCalories;
-    dietForm.reset();
-  });
-
-  // Initialize
-  updateProgress();
-</script>
-
+    // Chart.js Energy Usage
+    const ctx = document.getElementById('energyChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Living room', 'Kitchen', 'Bedroom'],
+        datasets: [{
+          data: [90, 80, 60],
+          backgroundColor: ['#00c2ff', '#ffbb33', '#ff4444'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        cutout: '70%',
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+  </script>
 </body>
 </html>
